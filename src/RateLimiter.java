@@ -4,8 +4,8 @@ import java.util.LinkedList;
 import java.util.Map;
 
 public class RateLimiter {
-    private static final long ONE_MINUTE=60*1000;
-    private static final long MAX_REQUESTS_PER_MINUTE=100;
+    private static final long TEN_SECONDS=10*1000;
+    private static final long MAX_REQUESTS_PER_MINUTE=10;
 
     private final Map<String, Deque<Long>> userRequestsMap;
 
@@ -33,7 +33,7 @@ public class RateLimiter {
 
     private void cleanUpOldRequests(Deque<Long>requestsTimeStamp,long currentTimeStamp){
         //Remove Requests older than 1 minute
-        while(!requestsTimeStamp.isEmpty() && currentTimeStamp-requestsTimeStamp.peek() > ONE_MINUTE){
+        while(!requestsTimeStamp.isEmpty() && currentTimeStamp-requestsTimeStamp.peek() > TEN_SECONDS){
             requestsTimeStamp.poll();
         }
     }
