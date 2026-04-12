@@ -1,4 +1,5 @@
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Queue;
@@ -25,7 +26,7 @@ public class RateLimiterPractise {
     }
 
     public void cleanUpOldRequest(Long requestTs){
-        while(!q.isEmpty() && System.currentTimeMillis()-q.peek().timeStamp >window_size){
+        while(!q.isEmpty() && System.currentTimeMillis()-q.peek().timeStamp > window_size){
             q.poll();
         }
     }
@@ -39,7 +40,7 @@ public class RateLimiterPractise {
         Integer userId=1;
             for(int i=0;i<100;i++){
                 boolean status = rateLimiterPractise.isAllowed(userId);
-                System.out.println("Request Number:"+i+" user-1:"+ (status ? "Allowed":"Denied") );
+                System.out.println("Request Number:"+i+" user-1:"+ (status ? "Allowed":"Denied") +":" + LocalDateTime.now());
                 try{
                     Thread.sleep(500);
                 } catch (InterruptedException e) {
