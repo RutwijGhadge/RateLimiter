@@ -33,7 +33,7 @@ public class RateLimiter {
     }
 
     private void cleanUpOldRequests(Deque<Long>requestsTimeStamp,long currentTimeStamp){
-        //Remove Requests older than 1 minute
+        //Remove Requests older than 10 seconds
         while(!requestsTimeStamp.isEmpty() && currentTimeStamp-requestsTimeStamp.peek() > TEN_SECONDS){
             requestsTimeStamp.poll();
         }
