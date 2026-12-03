@@ -5,7 +5,7 @@ import java.util.Map;
 
 public class RateLimiter {
     private static final long TEN_SECONDS=10*1000;
-    private static final long MAX_REQUESTS_PER_MINUTE=10;
+    private static final long MAX_REQUESTS_PER_MINUTE = 10;
 
     private final Map<String, Deque<Long>> userRequestsMap;
 
@@ -16,8 +16,9 @@ public class RateLimiter {
     private synchronized boolean isAllowed(String userId){
         long currentTimestamp=System.currentTimeMillis();
 
-        //Get or Create the Deque for the User
-        Deque<Long> requestTimestamps= userRequestsMap.computeIfAbsent(userId, i->new LinkedList<>());
+        // If the userId is present : it will return the respective value for that userId as a Key
+        // else it will create a new Deque
+        Deque<Long> requestTimestamps = userRequestsMap.computeIfAbsent(userId, i->new LinkedList<>());
 
         //Cleanup of Old Requests
         cleanUpOldRequests(requestTimestamps,currentTimestamp);
